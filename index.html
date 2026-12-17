@@ -1455,7 +1455,7 @@
         }
       }
 
-/* V12 visual refresh: Vertex-inspired accents, no functional changes. */
+/* Vertex-inspired accents, no functional changes. */
 :root { --v12-lilac:#f2b5fb; --v12-coral:#f58b80; --v12-gold:#d2be66; --v12-glow:#deff89; }
 body { background: linear-gradient(160deg,#fbf9fa 0%,#faf5fb 55%,#f2fcf9 100%); }
 header { background: linear-gradient(110deg,#28001b 0%,#3e002a 64%,#672065 100%); }
@@ -1491,7 +1491,7 @@ header { background: linear-gradient(110deg,#28001b 0%,#3e002a 64%,#672065 100%)
 @media (prefers-reduced-motion:reduce) { .option,.btn,.chip,.card,.matrix tr { transition:none; } .option:hover,.btn:not(:disabled):hover { transform:none; } }
 @media print { body,.panel,.results .rank-card { background:white !important; } .results .rank-card { background:#3e002a !important; } }
 
-/* V13 alternate Vertex dark canvas: presentation only. */
+/* Vertex dark canvas*/
 html { background:#28001b; }
 body { background:radial-gradient(ellipse at 95% 12%,#742579 0%,transparent 45%),radial-gradient(ellipse at 4% 78%,#66144f 0%,transparent 55%),linear-gradient(145deg,#360024 0%,#52113f 100%); min-height:100vh; }
 header { background:rgba(35,0,24,.86); border-bottom:1px solid rgba(244,181,250,.2); }
@@ -1516,7 +1516,7 @@ main { max-width:1320px; padding:0 20px 54px; }
 .results #dimensions .card:nth-child(4n+4) { border-top:7px solid #d2be66; }
 .results .two .card:nth-child(2n+1) { background:#f9e8fc; }
 .results .two .card:nth-child(2n+2) { background:#e1f8f3; }
-.results .risk { background:#fff; border-left:5px solid #f58b80; }
+.results .risk { background:#fff; border-left:4px solid #f68b7D; }
 .results .risk summary:hover { background:#f9f0f9; }
 .results .comparison-intro,.results .legend { color:#e9d9e7; }
 .results .chip { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.38); color:#fff; }
@@ -1535,7 +1535,7 @@ main { max-width:1320px; padding:0 20px 54px; }
 @media(max-width:850px) { main { padding:0 12px 32px; } .layout { padding-top:12px; } .results { padding-left:10px; padding-right:10px; } }
 @media print { html,body { background:#fff !important; } .results,.results h1,.results .section h2 { color:#3e002a !important; } .results-head .result-actions { display:none !important; } }
 
-/* V13.1: glass accents and grade-aware scorecard borders. */
+/* glass accents and grade-aware scorecard borders */
 .track > div { background:linear-gradient(90deg,#86249e 0%,#bc3fce 52%,#e156ff 100%); }
 .results .rank-card {
   background:linear-gradient(125deg,rgba(70,5,62,.8),rgba(155,51,159,.4));
@@ -1571,7 +1571,7 @@ main { max-width:1320px; padding:0 20px 54px; }
   .results-head .result-actions .btn.secondary { background:#55204b; }
 }
 
-/* V13.3: unified scorecard styling, without layered borders. */
+/*  unified scorecard styling, without layered borders. */
 .results #dimensions .card {
   position: relative;
   overflow: visible;
@@ -1653,6 +1653,65 @@ main { max-width:1320px; padding:0 20px 54px; }
 @media (prefers-reduced-motion: reduce) {
   .results #dimensions .card,
   .results #dimensions .card .recommendation summary { transition: none; }
+}
+
+/*Vertex scorecard refinement. CSS only, scoped to #dimensions. */
+.results #dimensions .card,
+.results #dimensions .card:nth-child(n) {
+  --vertex-card-accent: #0F8775;
+  position: relative;
+  border: 1px solid #E8DFE7;
+  border-top: 1px solid #E8DFE7;
+  border-radius: 12px;
+  background: #FBFBFB;
+  box-shadow: 0 7px 20px rgba(39, 0, 32, .10);
+  transform: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.results #dimensions .card.grade-A { --vertex-card-accent: #0F8775; }
+.results #dimensions .card.grade-B { --vertex-card-accent: #0F8775; }
+.results #dimensions .card.grade-C { --vertex-card-accent: #C4F5ED; }
+.results #dimensions .card.grade-D { --vertex-card-accent: #ECEA84; }
+.results #dimensions .card.grade-E { --vertex-card-accent: #F68B7D; }
+.results #dimensions .card:hover,
+.results #dimensions .card:nth-child(n):hover {
+  border-color: #D7C5D5;
+  border-top-color: #D7C5D5;
+  transform: none;
+  box-shadow: 0 12px 28px rgba(62, 0, 42, .15);
+}
+.results #dimensions .card h3,
+.results #dimensions .card:nth-child(n) h3,
+.results #dimensions .card.grade-A h3,
+.results #dimensions .card.grade-B h3,
+.results #dimensions .card.grade-C h3,
+.results #dimensions .card.grade-D h3,
+.results #dimensions .card.grade-E h3 {
+  position: relative;
+  color: #3E002A;
+  padding-top: 17px;
+  border-bottom-color: #ECE5EA;
+}
+.results #dimensions .card h3::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--vertex-card-accent);
+  transform: translateX(-50%);
+}
+/* Preserve the established semantic label colors, independently of card decoration */
+.results #dimensions .card.grade-A .badge { color: #005C59; background: #D9F1ED; }
+.results #dimensions .card.grade-B .badge { color: #1C6143; background: #E2F2E8; }
+.results #dimensions .card.grade-C .badge { color: #245A88; background: #E1EFFA; }
+.results #dimensions .card.grade-D .badge { color: #874606; background: #FFF0D8; }
+.results #dimensions .card.grade-E .badge { color: #99332C; background: #FCE9E7; }
+.results #dimensions .card .recommendation summary:hover { color: #5D1052; }
+@media (prefers-reduced-motion: reduce) {
+  .results #dimensions .card { transition: none; }
 }
 </style>
   </head>
@@ -4967,27 +5026,27 @@ main { max-width:1320px; padding:0 20px 54px; }
   "blindSpots": {
     "Finance": {
       "title": "Finance blind spot",
-      "copy": "Finance is the function least convinced of AI's return. Only 35% of finance leaders report significant or transformational value (vs. 50% of tax and 52% of IT), while 25% see limited or no measurable value yet.\n\nTo bridge this confidence gap, consider evaluating tax tech investments against hard time savings and audit readiness rather than broad AI promises."
+      "copy": "Finance is the function least convinced of AI's value in indirect tax. Only 35% of finance leaders report significant or transformational value from AI in indirect tax and compliance workflows (vs. 50% of tax and 52% of IT leaders), while 25% see limited or no measurable value yet.\n\nTo bridge this confidence gap, consider evaluating tax tech investments against measured, documented time savings and audit readiness rather than broad AI promises."
     },
     "Tax": {
       "title": "Tax blind spot",
-      "copy": "Over half of tax leaders (51%) report using AI agents, and 50% see significant or transformational value, yet only 35% of finance leaders (who typically approve the spend) see that same payoff. \n\nTo secure funding, consider anchoring your business case on documented time savings and faster audit notice responses rather than technical features."
+      "copy": "Over half of tax leaders (51%) report using AI agents, and 50% see significant or transformational value from AI. Across the survey, only 35% of finance leaders, the function that typically approves the spend, say the same.\n\nTo secure funding, consider anchoring your business case on measured, documented time savings and faster responses to tax-authority notices rather than technical features. Be ready to show what your agents actually do: in the survey, no more than 45% of workflows described as AI agents both moved to the next step without prompting and wrote results back to the system of record."
     },
     "IT": {
       "title": "IT blind spot",
-      "copy": "While 52% of IT leaders report significant or transformational value from AI in indirect tax, only 35% of finance budget-holders agree. In addition, while 68% of top-tier IT teams scope indirect tax into major systems projects from day one, tax specialists join at requirements only 35% of the time.\n\nTo close this alignment gap, consider bringing tax specialists into project scoping from day one, embedding tax rules early so late-stage rework doesn't stall go-live."
+      "copy": "While 52% of IT leaders report significant or transformational value from AI in indirect tax, only 35% of finance leaders, who typically hold the budget, agree. Among the enterprises furthest ahead on AI in indirect tax, 68% of IT leaders say indirect tax was a core requirement from the start of their last major systems project, yet only 35% say tax stakeholders are typically brought in at the requirements and design stage.\n\nTo close this alignment gap, consider making indirect tax a core requirement from day one and having tax specialists validate the embedded rules, so late-stage rework doesn't stall go-live."
     },
     "C-Suite": {
       "title": "C-suite blind spot",
-      "copy": "17% of C-suite leaders believe continuous AI monitoring catches most indirect tax errors, compared to just 3% of managers on the ground, where 37% say errors are still caught through manual scheduled reviews. \n\nTo close this blindspot, consider auditing actual transaction controls against executive assumptions rather than taking automated error detection at face value."
+      "copy": "Don't assume AI is catching your indirect tax errors. Only about 1 in 10 finance and tax leaders (10%) say an AI system monitoring transactions continuously is what most often identifies errors; 33% rely on a rule built into the ERP or tax engine and 27% on a person conducting a scheduled review. Where indirect tax reaches the board at least periodically, 63% say automated controls or AI most often catch errors, compared with 35% where it comes up only when problems arise. Those enterprises are also one-quarter as likely to learn of errors from an outside party (4% vs. 16%).\n\nTo close this blind spot, consider putting indirect tax on the board or executive-committee agenda regularly and testing how errors are actually caught, rather than taking automated detection at face value."
     },
     "C-Minus-1": {
       "title": "VP / Director blind spot",
-      "copy": "At the C-minus-1 level, only 8% report continuous AI error monitoring (half the C-suite rate of 17%), while 35% rely on built-in ERP rule controls. \n\nTo align leadership expectations with operational reality, consider auditing where human touchpoints remain necessary, as fewer than 45% of self-described 'AI agent' workflows currently run end-to-end without intervention."
+      "copy": "'AI Agent' can mean very different things in your team's reporting. Even when 'AI agent' was defined as software that takes multi-step actions on its own (retrieving data, applying rules, and completing a task within a workflow), no more than 45% of the workflows respondents described as agent-based did so. This reflects inconsistent use of the term across the market, not overstatement.\n\nTo keep reporting accurate, consider checking each 'AI agent' workflow against two tests before reporting it: does it move to the next step without being prompted (45% do), and does it write the result back into the system of record (49% do)?"
     },
     "Manager": {
       "title": "Manager blind spot",
-      "copy": "Only 3% of managers report continuous AI error monitoring on the ground (compared to 17% of C-suite leaders), with 37% relying on scheduled manual reviews. \n\nTo build a stronger case for better tooling, consider quantifying manual review hours and rework rates rather than assuming leadership recognises how much manual effort still underpins compliance."
+      "copy": "Manual effort still underpins compliance: more than half of finance and tax leaders (55% to 57%, whether or not indirect tax reaches the board regularly) say their team spends 100 or more hours a month on manual indirect tax and e-invoicing compliance work.\n\nTo build a stronger case for better tooling, consider quantifying manual review hours and rework rates and sharing them with leadership."
     }
   },
   "risks": [
@@ -4995,66 +5054,64 @@ main { max-width:1320px; padding:0 20px 54px; }
       "id": "reactive_detection",
       "title": "Reactive error detection",
       "severity": "High",
-      "issue": "Indirect tax errors are primarily caught manually or by external parties rather than continuous automated or AI-driven monitoring, increasing audit exposure and late-filing penalties.",
-      "actions": [
-        "Deploy continuous AI-based transaction monitoring to flag tax anomalies in real time.",
-        "Transition away from ad-hoc manual reviews toward automated pre-filing controls."
-      ],
+      "issue": "Indirect tax errors are most often found by chance, by scheduled manual review, or by an external party (tax authority, auditor, customer or vendor) rather than by automated controls or AI. Errors found externally arrive as notices or customer claims instead of internal fixes, raising audit exposure and response pressure.",
+      "actions": ["Put automated exception controls in place before filing: start with rules in the tax engine or ERP, then add AI transaction monitoring for anomalies.", "Record where each error was found (automated control, manual review, external party) and track the shift toward automated internal detection."],
       "condition": "Error detection (B2) is incidental, external party, or scheduled manual review"
     },
     {
       "id": "governance_gaps",
       "title": "Governance & control blind spots",
       "severity": "High",
-      "issue": "Critical AI governance safeguards, such as written policies, human-approval thresholds, audit logging, or EU AI Act readiness, are missing or incomplete, creating regulatory and compliance risk.",
-      "actions": [
-        "Establish a written AI tax policy with defined human-in-the-loop approval thresholds and full audit logging.",
-        "Complete an EU AI Act readiness assessment and formalise vendor risk and accuracy monitoring reviews."
-      ],
+      "issue": "Critical AI governance safeguards, such as AI accuracy monitoring, written policies, human-approval thresholds, audit logging, or EU AI Act readiness, are missing or incomplete, creating regulatory and compliance risk.",
+      "actions": ["Establish (or finalise) a written AI tax policy with defined human-in-the-loop approval thresholds and full audit logging.", "Complete an EU AI Act readiness assessment and formalise vendor risk and accuracy monitoring reviews, with a documented escalation path for AI errors."],
+      "regionalCopy": {
+        "Europe": {
+                "issue": "Critical AI governance safeguards, such as AI accuracy monitoring, written policies, human-approval thresholds, audit logging, or EU AI Act readiness, are missing or incomplete, creating regulatory and compliance risk.",
+                "actions": [
+                        "Establish (or finalise) a written AI tax policy with defined human-in-the-loop approval thresholds and full audit logging.",
+                        "Complete an EU AI Act readiness assessment and formalise vendor risk and accuracy monitoring reviews, with a documented escalation path for AI errors."
+                ]
+        },
+        "United States of America": {
+                "issue": "Critical AI governance safeguards, such as AI accuracy monitoring, written policies, human-approval thresholds, or audit logging, are missing or incomplete, creating regulatory and compliance risk.",
+                "actions": [
+                        "Establish (or finalize) a written AI tax policy with defined human-in-the-loop approval thresholds and full audit logging.",
+                        "Formalise vendor risk and accuracy monitoring reviews, with a documented escalation path for AI errors."
+                ]
+        }
+},
       "condition": "Any governance practice (B11:B18) is \"No\" or \"Don't know\""
     },
     {
       "id": "executive_sponsorship",
       "title": "Lack of executive ownership & sponsorship",
       "severity": "High",
-      "issue": "Without an accountable executive owner, dedicated budget, or regular board-level visibility, AI compliance initiatives risk stalling or operating without strategic alignment.",
-      "actions": [
-        "Appoint a named executive owner with dedicated budget for AI in indirect tax workflows.",
-        "Add indirect tax AI performance and risk to the regular executive-committee agenda."
-      ],
+      "issue": "Without an accountable executive owner, dedicated budget, or regular board-level visibility of indirect tax, AI compliance initiatives risk stalling or operating without strategic alignment.",
+      "actions": ["Appoint (or finalise) a named executive owner with dedicated budget for AI in indirect tax workflows.", "Add indirect tax performance and risk, including AI, to the regular board or executive-committee agenda."],
       "condition": "Executive owner (B7) or budget (B8) is \"No\", or board discussion (B3) is rare/reactive"
     },
     {
       "id": "measurable_value",
       "title": "Lack of measurable AI value",
       "severity": "Medium",
-      "issue": "Despite investments or active deployments, the organisation has not yet realised measurable value from AI in indirect tax workflows, indicating misaligned use cases or adoption friction.",
-      "actions": [
-        "Benchmark baseline cycle times and error rates to quantify AI impact across high-volume tax workflows.",
-        "Reallocate effort toward high-ROI use cases such as anomaly detection and data reconciliation."
-      ],
+      "issue": "The organisation has not yet realised measurable value from AI in indirect tax workflows, which may indicate misaligned use cases or adoption friction.",
+      "actions": ["Benchmark baseline cycle times and error rates to quantify AI impact across high-volume tax workflows.", "Before expanding AI, reallocate effort toward high-ROI use cases such as anomaly detection and data reconciliation."],
       "condition": "Measurable AI value (B4) is \"No measurable value yet\" or \"Limited/unclear value\""
     },
     {
       "id": "stalled_automation",
       "title": "Stalled core compliance automation",
       "severity": "Medium",
-      "issue": "Core compliance process steps (classification, exemption certificates, reconciliation, filings, or audit response) remain inactive or stuck in early piloting, leaving manual bottlenecks in place.",
-      "actions": [
-        "Prioritise moving high-volume steps (data reconciliation and returns preparation) from pilot to production.",
-        "Define clear production readiness milestones for any inactive compliance process steps."
-      ],
+      "issue": "Core compliance process steps (classification, configuration maintenance, exemption certificates, reconciliation, filings, or audit response) remain inactive, unconfirmed or stuck in early piloting, leaving manual bottlenecks in place.",
+      "actions": ["Prioritise moving high-volume steps (data reconciliation and returns preparation) from pilot to production.", "Define clear production readiness milestones for any inactive or unconfirmed compliance process steps."],
       "condition": "2 or more compliance process steps (B21:B26) are \"Not active\" or \"Piloting\""
     },
     {
       "id": "fragmented_coverage",
       "title": "Fragmented AI activity coverage",
       "severity": "Medium",
-      "issue": "AI agents are not yet utilised across key day-to-day compliance activities—such as regulatory monitoring, evidence gathering, and control testing—limiting end-to-end operational efficiency.",
-      "actions": [
-        "Expand AI agent usage into unaddressed compliance activities like regulatory change monitoring and audit evidence gathering.",
-        "Standardise cross-system task routing and control monitoring to reduce manual handoffs."
-      ],
+      "issue": "AI agents are not yet utilised across key day-to-day compliance activities — such as regulatory monitoring, evidence gathering, and control monitoring — limiting end-to-end operational efficiency.",
+      "actions": ["Expand AI agent usage into unaddressed compliance activities like regulatory change monitoring and audit evidence gathering.", "Standardise cross-system task routing and control monitoring to reduce manual handoffs, aiming for AI to handle most of the control monitoring."],
       "condition": "4 or more compliance activities (B29:B40) are \"Do not use AI for this\""
     }
   ],
@@ -5330,23 +5387,29 @@ main { max-width:1320px; padding:0 20px 54px; }
 
       const tests = {
         reactive_detection: () =>
-          /incidental|external party|scheduled review/i.test(inputAnswers.detection || ""),
+          /incidental|external party|scheduled review|don't know \/ not applicable/i.test(inputAnswers.detection || ""),
         governance_gaps: () =>
-          governanceIds.some((id) => ["No", "Don't know"].includes(inputAnswers[id])),
+          governanceIds
+            .filter((id) => inputAnswers.region === "Europe" || id !== "q22")
+            .some((id) => ["No", "Don't know", "In progress"].includes(inputAnswers[id])),
         executive_sponsorship: () =>
-          inputAnswers.q12 === "No" ||
-          inputAnswers.q13 === "No" ||
+          ["No", "Don't know", "In progress"].includes(inputAnswers.q12) ||
+          ["No", "Don't know", "In progress"].includes(inputAnswers.q13) ||
           /rarely or never|specific problem/i.test(inputAnswers.q8 || ""),
         measurable_value: () =>
-          ["No measurable value yet", "Limited/unclear value"].includes(inputAnswers.q9),
+          ["No measurable value yet", "Limited/unclear value", "Don’t know / Not sure"].includes(inputAnswers.q9),
         stalled_automation: () =>
-          deploymentIds.filter((id) => ["Not active", "Piloting"].includes(inputAnswers[id]))
+          deploymentIds.filter((id) => ["Not active", "Piloting", "Not sure"].includes(inputAnswers[id]))
             .length >= 2,
         fragmented_coverage: () =>
           activityIds.filter((id) => inputAnswers[id] === "Do not use AI for this").length >= 4,
       };
 
-      return CONFIG.risks.filter((risk) => tests[risk.id]());
+      return CONFIG.risks.filter((risk) => tests[risk.id]()).map((risk) => {
+        if (risk.id !== "governance_gaps") return risk;
+        const regional = risk.regionalCopy[inputAnswers.region];
+        return { ...risk, issue: regional.issue, actions: regional.actions };
+      });
     }
 
     function calculateResults(inputAnswers) {
